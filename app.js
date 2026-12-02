@@ -7,9 +7,9 @@ import { pool } from './db/pool.js';
 import eventsRouter from './routes/events.js';
 import usersRouter from './routes/users.js';
 import authRouter from './routes/auth.js';
-import predictRouter from './routes/predict.js';
 
 const app = express();
+
 app.set('trust proxy', 1);
 
 // Limit login attempts (skipped while tests are running)
@@ -45,7 +45,6 @@ app.use('/auth/login', loginLimiter);
 app.use('/auth', authRouter);
 app.use('/events', eventsRouter);
 app.use('/users', usersRouter);
-app.use('/predict', predictRouter);
 
 // 404 handler: runs only if no route matched
 app.use((req, res) => {
