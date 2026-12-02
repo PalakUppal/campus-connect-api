@@ -10,6 +10,7 @@ import authRouter from './routes/auth.js';
 import predictRouter from './routes/predict.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Limit login attempts (skipped while tests are running)
 const loginLimiter = rateLimit({
